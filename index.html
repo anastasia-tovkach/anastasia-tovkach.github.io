@@ -170,6 +170,16 @@ a.fmark{color:inherit;transition:opacity .25s}a.fmark:hover{opacity:.75}
 .about p .c{transition:opacity .25s linear,color .7s ease}.stat span{transition:color .7s ease}.xrow,.xrow:first-child{transition:color .45s cubic-bezier(.2,.8,.2,1),border-color .7s ease}
 html.light .about p .c{color:#111}html.light .stat span{color:rgba(0,0,0,.55)}html.light .xrow p{color:rgba(0,0,0,.6)}html.light .xrow,html.light .xrow:first-child{border-color:rgba(0,0,0,.12)}
 </style>
+<style id="totopcss">
+.totop{position:fixed;right:var(--pad);bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(0,0,0,.12);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.totop svg{width:22px;height:22px;color:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .3s}
+.totop.lt{border-color:rgba(0,0,0,.12);background:rgba(255,255,255,.1)}.totop.lt svg{color:#111}
+.totop:hover svg{transform:translateY(-3px)}
+.totop:focus-visible{outline:2px solid #1FC77A;outline-offset:3px}
+@media(max-width:900px){.totop{width:48px;height:48px}.totop svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.totop,.totop svg{transition:none}}
+</style>
 <style id="mnavcss">
 .bgr{display:none;position:relative;order:9;width:44px;height:44px;margin:0 -10px 0 6px;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex:none}
 .bgr i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1)}
@@ -463,5 +473,16 @@ draw();if(!reduce)requestAnimationFrame(loop);
 }
 (()=>{const h=document.querySelector('header');if(!h)return;const f=()=>h.classList.toggle('sc',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();
 </script>
+<button class="totop" type="button" aria-label="Нагору"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script id="totopjs">(()=>{const b=document.querySelector('.totop');if(!b)return;let last=scrollY;
+const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const a=m[3]===undefined?1:+m[3];if(a<.5)return null;return (.299*m[0]+.587*m[1]+.114*m[2])/255};
+const tone=()=>{const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;const els=document.elementsFromPoint(x,y).filter(e=>e!==b&&!b.contains(e));let L=null;
+for(const e0 of els){for(let e=e0;e&&e!==document.documentElement;e=e.parentElement){if(e.tagName==='FOOTER'){L=.1;break}const l=lum(getComputedStyle(e).backgroundColor);if(l!==null){L=l;break}}if(L!==null)break}
+if(L===null)L=lum(getComputedStyle(document.body).backgroundColor)??0;b.classList.toggle('lt',L>.6)};
+const upd=()=>{const y=scrollY;b.classList.toggle('on',y>innerHeight*.8);last=y;tone();clearTimeout(b._t);b._t=setTimeout(tone,800)};addEventListener('scroll',upd,{passive:true});upd();
+addEventListener('langchange',()=>b.setAttribute('aria-label',document.documentElement.lang==='en'?'Back to top':'Нагору'));
+b.addEventListener('click',()=>{const s=scrollY;if(matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo(0,0);return}
+const d=Math.min(700,300+s/30),t0=performance.now(),e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const f=n=>{const k=Math.min(1,(n-t0)/d);scrollTo(0,s*(1-e(k)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})})();</script>
 </body>
 </html>
