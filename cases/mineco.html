@@ -155,7 +155,7 @@ nav{display:flex;gap:var(--hg);font-size:19px;margin-right:var(--hg)}
 #ld.done .ldw{transform:scale(1.15) translateY(-30px);opacity:0}
 #ld .ldlogo{position:relative;font-size:clamp(120px,20vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9;opacity:0;animation:ldin .9s cubic-bezier(.2,.8,.2,1) forwards}
 #ld .ldlogo .o{color:transparent;-webkit-text-stroke:1.5px var(--ldst)}
-#ld .ldlogo .f{position:absolute;inset:0;color:var(--ldfg);clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0)}
+#ld .ldlogo .f{position:absolute;inset:0;color:var(--ldfg);clip-path:inset(calc((1 - var(--p,0)) * 100%) -.3em -.1em -.3em)}
 #ld .ldlogo .f::after{content:"";position:absolute;left:0;right:0;top:calc((1 - var(--p,0)) * 100%);height:2px;margin-top:-1px;background:#1FC77A;box-shadow:0 0 18px #1FC77A;opacity:calc(1 - var(--p,0))}
 #ld .ldmeta{display:flex;gap:14px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:ldin .9s cubic-bezier(.2,.8,.2,1) .25s forwards}
 #ld .ldmeta em{font-style:normal;opacity:.5}
@@ -167,25 +167,38 @@ nav{display:flex;gap:var(--hg);font-size:19px;margin-right:var(--hg)}
 <style id="fix28">
 @media(max-width:900px){.chero{padding-top:50px}.cmeta{flex-direction:row;justify-content:space-between}}
 @media(max-width:420px){.csum{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ckeys{padding-bottom:120px}.ckeys+.cnav{padding-top:60px}footer.foot{padding-top:150px}
-@media(max-width:900px){footer.foot{padding-top:78px}}
+.ckeys{padding-bottom:120px}.ckeys+.cnav{padding-top:10px}footer.foot{padding-top:100px}
+@media(max-width:900px){footer.foot{padding-top:28px}}
+</style>
+<style id="fix29">
+a.fmark{color:inherit;transition:opacity .25s}a.fmark:hover{opacity:.75}
+.cmob .phones{top:30px}
+.lines i:nth-child(2),.lines i:nth-child(4){display:none}
 </style>
 <style id="mnavcss">
-.bgr{display:none;position:relative;width:44px;height:44px;margin:0 auto 0 -10px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-.bgr i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1)}
-.bgr i:nth-child(1){top:17px}.bgr i:nth-child(2){top:25px}
-.mopen .bgr i:nth-child(1){top:21px;transform:rotate(45deg)}.mopen .bgr i:nth-child(2){top:21px;transform:rotate(-45deg)}
-.mnav{display:none;position:absolute;top:calc(100% + 6px);left:var(--pad);right:var(--pad);z-index:2;padding:6px 22px 10px;border-radius:12px;background:#111113;color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.28);clip-path:inset(0 0 100% 0 round 12px);visibility:hidden;transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
-.mnav a{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:30px;font-weight:500;letter-spacing:-.03em;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.mnav a:last-child{border-bottom:0}
-.mnav a small{font-size:13px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.45);min-width:22px}
-.mnav a svg{width:22px;height:22px;margin-left:auto;transition:transform .3s}
-.mnav a:active svg{transform:translateX(4px)}
-.mopen .mnav{clip-path:inset(0 0 0 0 round 12px);visibility:visible;transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.mopen .mnav a{opacity:1;transform:none}
-.mopen .mnav a:nth-child(2){transition-delay:.06s}.mopen .mnav a:nth-child(3){transition-delay:.12s}
-@media(max-width:900px){header .mark{display:none}.bgr,.mnav{display:block}.mnav a{display:flex}}
-@media(prefers-reduced-motion:reduce){.bgr i,.mnav,.mnav a{transition:none!important}}
+.bgr{display:none;position:relative;order:9;width:44px;height:44px;margin:0 -10px 0 6px;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex:none}
+.bgr i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1)}
+.bgr i:nth-child(1){top:18px}.bgr i:nth-child(2){top:25px}
+.mopen .bgr i:nth-child(1){top:21.5px;transform:rotate(45deg)}.mopen .bgr i:nth-child(2){top:21.5px;transform:rotate(-45deg)}
+.mnav{display:none;position:absolute;top:0;left:0;right:0;z-index:-1;padding:100px var(--pad) 28px;background:#F4F4F2;color:#111;border-radius:0 0 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(-102%);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.mnav .mi{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:1px solid rgba(0,0,0,.1);font-size:40px;line-height:1.05;font-weight:500;letter-spacing:-.04em;color:#111;opacity:0;transform:translateY(18px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.mnav .mi small{font-size:13px;font-weight:400;letter-spacing:0;color:rgba(0,0,0,.4);min-width:24px}
+.mnav .mi svg{width:24px;height:24px;margin-left:auto;align-self:center;color:rgba(0,0,0,.35);transition:transform .3s,color .3s}
+.mnav .mi:active svg{transform:translateX(4px);color:#111}
+.mnav .mc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;padding-top:20px;border-top:1px solid rgba(0,0,0,.1);font-size:15px;color:rgba(0,0,0,.55);opacity:0;transition:opacity .4s}
+.mnav .mc a{color:#111;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:3px}
+.mopen .mnav{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s}
+.mopen .mnav .mi{opacity:1;transform:none;transition-delay:.25s}
+.mopen .mnav .mi:nth-child(2){transition-delay:.31s}.mopen .mnav .mi:nth-child(3){transition-delay:.37s}
+.mopen .mnav .mc{opacity:1;transition-delay:.45s}
+.mdim{position:fixed;inset:0;z-index:59;background:rgba(8,8,10,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.mdim.on{opacity:1;visibility:visible;transition:opacity .5s,visibility 0s}
+header.mopen{color:#111!important;background:transparent!important;box-shadow:none!important}
+header.mopen .mark,header.mopen .lang button[aria-pressed=true]{color:#111!important}
+header.mopen .lang,header.mopen .lang button{color:rgba(0,0,0,.4)!important}
+header.mopen .cta{color:#111!important;border-color:rgba(0,0,0,.35)!important;background:transparent!important}
+@media(max-width:900px){.bgr,.mnav{display:block}}
+@media(prefers-reduced-motion:reduce){.bgr i,.mnav,.mnav .mi,.mnav .mc,.mdim{transition:none!important}}
 </style>
 </head>
 <body>
@@ -201,17 +214,19 @@ document.documentElement.classList.add('ldon');requestAnimationFrame(tick);setTi
     <button class="bgr" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><i></i><i></i></button>
   <a class="mark" href="../index.html" aria-label="На головну">АТ</a>
   <nav aria-label="Розділи"><a class="ul" href="../index.html#cases" data-en="Work">Кейси</a><a class="ul" href="../index.html#about" data-en="About">Про мене</a><a class="ul" href="../index.html#contact" data-en="Contact">Контакти</a></nav>
-    <div class="mnav" id="mnav"><a href="../index.html#cases"><small>01</small><span data-en="Work">Кейси</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../index.html#about"><small>02</small><span data-en="About">Про мене</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../index.html#contact"><small>03</small><span data-en="Contact">Контакти</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mnav" id="mnav"><a class="mi" href="../index.html#cases"><small>01</small><span data-en="Work">Кейси</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="mi" href="../index.html#about"><small>02</small><span data-en="About">Про мене</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="mi" href="../index.html#contact"><small>03</small><span data-en="Contact">Контакти</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="mc"><a href="https://t.me/anastasialakhno" target="_blank" rel="noopener">Telegram</a><a href="mailto:lakhnoanastasia@gmail.com">lakhnoanastasia@gmail.com</a></div></div>
   <div class="hr">
     <div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" aria-pressed="true">UA</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <a class="cta" href="https://t.me/anastasialakhno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 3.6 2.9 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.3c.2-1-.8-1.8-1.8-1.3z"/><path d="m7.6 14 10-6.6-7.5 7.9"/></svg><span data-en="Get in touch">Зв'язатися зі мною</span></a>
   </div>
 </header>
 <script id="mnavjs">(()=>{const h=document.querySelector('header'),b=h&&h.querySelector('.bgr');if(!b)return;
-const set=o=>{h.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?(document.documentElement.lang==='en'?'Close menu':'Закрити меню'):(document.documentElement.lang==='en'?'Open menu':'Відкрити меню'))};
+const d=document.createElement('div');d.className='mdim';d.setAttribute('aria-hidden','true');document.body.appendChild(d);d.style.zIndex=(parseInt(getComputedStyle(h).zIndex)||60)-1;
+const en=()=>document.documentElement.lang==='en';
+const set=o=>{h.classList.toggle('mopen',o);d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?(en()?'Close menu':'Закрити меню'):(en()?'Open menu':'Відкрити меню'))};
 b.addEventListener('click',e=>{e.stopPropagation();set(!h.classList.contains('mopen'))});
 h.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>set(false)));
-document.addEventListener('click',e=>{if(!h.contains(e.target))set(false)});
+d.addEventListener('click',()=>set(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('mopen')){set(false);b.focus()}});
 addEventListener('resize',()=>{if(innerWidth>900)set(false)});addEventListener('langchange',()=>set(h.classList.contains('mopen')));set(false)})();</script>
 
@@ -271,7 +286,7 @@ addEventListener('resize',()=>{if(innerWidth>900)set(false)});addEventListener('
 <footer class="foot" id="contact" aria-label="Контакти">
   <div class="fgrid">
     <div class="fleft">
-      <span class="fmark" aria-hidden="true">АТ</span>
+      <a class="fmark" href="../index.html" aria-label="На головну">АТ</a>
       <ul class="soc">
         <li><a class="ul" href="https://www.linkedin.com/in/anastasia-tovkach-b674b12a8/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2c0-1.4.9-2.3 2.1-2.3s1.9.8 1.9 2.3V16M11.5 10.5V16"/></svg>LinkedIn</a></li>
         <li><a class="ul" href="https://www.instagram.com/anastasia_lahno/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a></li>
