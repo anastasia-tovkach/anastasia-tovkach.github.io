@@ -325,10 +325,10 @@ html[lang=en] .t-uk,html:not([lang=en]) .t-en{display:none}
 .rint .iring{position:absolute;width:5.5cqw;height:5.5cqw;margin:-2.75cqw 0 0 -2.75cqw;border-radius:50%;border:3px solid rgba(0,160,70,.85);opacity:0;z-index:4;pointer-events:none}
 .rint .iring.go{animation:iring .6s ease-out}
 @keyframes iring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.3)}}
-.rint.d3{aspect-ratio:16/9}
-@media(min-width:901px){.csc .sctx.lo.tl{inset:0 0 19.04% 0}}
+.rint.d3{aspect-ratio:16/10}
+@media(min-width:901px){.csc .sctx.lo.tl{position:static;display:block;padding:56px var(--pad) 120px}.csc .sctx.lo.tl p{max-width:min(720px,60%)}}
 .rint.d3 img{aspect-ratio:auto}
-.rint.d3 .iscr{left:38.865%;top:17.028%;width:57.542%;height:63.935%;border-radius:0 0 1.2% 1.2%/0 0 1.9% 1.9%}
+.rint.d3 .iscr{left:5.521%;top:8%;width:88.906%;height:83.917%;border-radius:.7%/1.19%}
 .rint.d3 .chb{opacity:0;transition:opacity .5s}
 .rint.d3 .chb.on{opacity:1}
 .rint.d3 .is.tall{height:auto;bottom:auto;top:0;transition:opacity .5s,transform .65s cubic-bezier(.2,.8,.2,1),top 3.2s cubic-bezier(.45,0,.25,1)}
@@ -350,6 +350,29 @@ html[lang=en] .t-uk,html:not([lang=en]) .t-en{display:none}
 @keyframes ldin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#ld{transition:opacity .3s}#ld.done{clip-path:none;opacity:0}#ld .ldlogo,#ld .ldmeta{animation:none;opacity:1}}
 </style>
+<style id="fix28">
+@media(max-width:900px){.chero{padding-top:50px}.cmeta{flex-direction:row;justify-content:space-between}}
+@media(max-width:420px){.csum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ckeys{padding-bottom:120px}.ckeys+.cnav{padding-top:60px}footer.foot{padding-top:150px}
+@media(max-width:900px){footer.foot{padding-top:78px}}
+</style>
+<style id="mnavcss">
+.bgr{display:none;position:relative;width:44px;height:44px;margin:0 auto 0 -10px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.bgr i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1)}
+.bgr i:nth-child(1){top:17px}.bgr i:nth-child(2){top:25px}
+.mopen .bgr i:nth-child(1){top:21px;transform:rotate(45deg)}.mopen .bgr i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.mnav{display:none;position:absolute;top:calc(100% + 6px);left:var(--pad);right:var(--pad);z-index:2;padding:6px 22px 10px;border-radius:12px;background:#111113;color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.28);clip-path:inset(0 0 100% 0 round 12px);visibility:hidden;transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.mnav a{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:30px;font-weight:500;letter-spacing:-.03em;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.mnav a:last-child{border-bottom:0}
+.mnav a small{font-size:13px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.45);min-width:22px}
+.mnav a svg{width:22px;height:22px;margin-left:auto;transition:transform .3s}
+.mnav a:active svg{transform:translateX(4px)}
+.mopen .mnav{clip-path:inset(0 0 0 0 round 12px);visibility:visible;transition:clip-path .55s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.mopen .mnav a{opacity:1;transform:none}
+.mopen .mnav a:nth-child(2){transition-delay:.06s}.mopen .mnav a:nth-child(3){transition-delay:.12s}
+@media(max-width:900px){header .mark{display:none}.bgr,.mnav{display:block}.mnav a{display:flex}}
+@media(prefers-reduced-motion:reduce){.bgr i,.mnav,.mnav a{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="ld" style="--ldbg:#F8F8F6;--ldfg:#111;--ldst:rgba(0,0,0,.22)" aria-hidden="true"><div class="ldw"><div class="ldlogo"><span class="o">AT</span><span class="f">AT</span></div><div class="ldmeta"><em data-en="Anastasiia Tovkach">Анастасія Товкач</em><i></i><em>Portfolio</em><i></i><span class="ldn"><b style="font-weight:inherit">0</b>%</span></div></div></div>
@@ -361,13 +384,23 @@ document.documentElement.classList.add('ldon');requestAnimationFrame(tick);setTi
 <canvas id="fluid" aria-hidden="true"></canvas><div class="veil"></div>
 <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header>
+    <button class="bgr" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><i></i><i></i></button>
   <a class="mark" href="../index.html" aria-label="На головну">АТ</a>
   <nav aria-label="Розділи"><a class="ul" href="../index.html#cases" data-en="Work">Кейси</a><a class="ul" href="../index.html#about" data-en="About">Про мене</a><a class="ul" href="../index.html#contact" data-en="Contact">Контакти</a></nav>
+    <div class="mnav" id="mnav"><a href="../index.html#cases"><small>01</small><span data-en="Work">Кейси</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../index.html#about"><small>02</small><span data-en="About">Про мене</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../index.html#contact"><small>03</small><span data-en="Contact">Контакти</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="hr">
     <div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" aria-pressed="true">UA</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <a class="cta" href="https://t.me/anastasialakhno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 3.6 2.9 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.3c.2-1-.8-1.8-1.8-1.3z"/><path d="m7.6 14 10-6.6-7.5 7.9"/></svg><span data-en="Get in touch">Зв'язатися зі мною</span></a>
   </div>
 </header>
+<script id="mnavjs">(()=>{const h=document.querySelector('header'),b=h&&h.querySelector('.bgr');if(!b)return;
+const set=o=>{h.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?(document.documentElement.lang==='en'?'Close menu':'Закрити меню'):(document.documentElement.lang==='en'?'Open menu':'Відкрити меню'))};
+b.addEventListener('click',e=>{e.stopPropagation();set(!h.classList.contains('mopen'))});
+h.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('click',e=>{if(!h.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('mopen')){set(false);b.focus()}});
+addEventListener('resize',()=>{if(innerWidth>900)set(false)});addEventListener('langchange',()=>set(h.classList.contains('mopen')));set(false)})();</script>
+
 <div class="hsp" aria-hidden="true"></div>
 
 <main>
@@ -422,7 +455,7 @@ document.documentElement.classList.add('ldon');requestAnimationFrame(tick);setTi
     <figure class="rv"><div class="rint d2" role="img" aria-label="Кабінет RozetkaPay: анімація демо-режиму з тестовими даними"><img class="ibg" src="../img/cases/rozetka/demo.webp" alt="" width="1920" height="1920" loading="lazy"><div class="iscr"><img class="ich" src="../img/cases/rozetka/dm-chrome.webp" alt="" width="1880" height="1110" loading="lazy"><span class="idim on"></span><div class="ict" style="left:11.702%;top:5.946%"><img class="is on" src="../img/cases/rozetka/dc0.webp" alt="" width="1660" height="1044" loading="lazy"><img class="is" src="../img/cases/rozetka/dc1.webp" alt="" width="1660" height="1044" loading="lazy"><img class="is" src="../img/cases/rozetka/dc2.webp" alt="" width="1660" height="1044" loading="lazy"><img class="is" src="../img/cases/rozetka/dc3.webp" alt="" width="1660" height="1044" loading="lazy"><img class="is" src="../img/cases/rozetka/dc4.webp" alt="" width="1660" height="1044" loading="lazy"></div><span class="icur"></span><span class="iring"></span></div></div><figcaption><p data-en="We proposed giving merchants access to business dashboard features with test data while financial monitoring is still in progress.">Запропонували надати мерчантам доступ до функціоналу бізнес-кабінету з тестовими даними ще під час фінмоніторингу.</p><p data-en="This lets users explore the interface, get to know the tools and try the main workflows without extra training.">Це дозволить користувачам дослідити інтерфейс, ознайомитися з інструментами та протестувати основні сценарії роботи без додаткового навчання.</p></figcaption></figure>
   </section>
   <section class="csc">
-    <div class="rint d3" role="img" aria-label="Кабінет RozetkaPay: анімація розділу «Інструменти» і підключення оплати частинами"><img class="ibg" src="../img/cases/rozetka/tools.webp" alt="" width="1920" height="1080" loading="lazy"><div class="iscr"><img class="ich" src="../img/cases/rozetka/tch-a.webp" alt="" width="1440" height="900" loading="lazy"><img class="ich chb" src="../img/cases/rozetka/tch-b.webp" alt="" width="1440" height="900" loading="lazy"><span class="idim"></span><div class="ict" style="left:15.278%;top:7.111%"><img class="is on" src="../img/cases/rozetka/tc0.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc1.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc2.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc3.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc4.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc5.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc6.webp" alt="" width="1220" height="836" loading="lazy"><img class="is tall" src="../img/cases/rozetka/tc7.webp" alt="" width="1220" height="1580" loading="lazy"></div><span class="icur"></span><span class="iring"></span></div></div>
+    <div class="rint d3" role="img" aria-label="Кабінет RozetkaPay: анімація розділу «Інструменти» і підключення оплати частинами"><img class="ibg" src="../img/cases/rozetka/tools2.webp" alt="" width="1920" height="1200" loading="lazy"><div class="iscr"><img class="ich" src="../img/cases/rozetka/tch2-a.webp" alt="" width="1707" height="1007" loading="lazy"><img class="ich chb" src="../img/cases/rozetka/tch2-b.webp" alt="" width="1707" height="1007" loading="lazy"><span class="idim"></span><div class="ict" style="left:14.417%;top:7.111%;right:auto;width:79.97%"><img class="is on" src="../img/cases/rozetka/tc0.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc1.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc2.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc3.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc4.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc5.webp" alt="" width="1220" height="836" loading="lazy"><img class="is" src="../img/cases/rozetka/tc6.webp" alt="" width="1220" height="836" loading="lazy"><img class="is tall" src="../img/cases/rozetka/tc7.webp" alt="" width="1220" height="1580" loading="lazy"></div><span class="icur"></span><span class="iring"></span></div></div>
     <div class="sctx lo tl"><div class="rv"><p data-en="We designed a separate section that brings together all available RozetkaPay services with detailed descriptions of their features, connection terms and clear activation statuses.">Розробили окремий розділ, у якому зібрали всі доступні сервіси RozetkaPay з детальним описом їхніх можливостей, умовами підключення та зрозумілими статусами активації.</p><p data-en="We also added information about connected tools for each merchant website to the Projects section.">Також доповнили розділ «Проєкти» інформацією про підключені інструменти для кожного сайту мерчанта.</p></div></div>
   </section>
   <section class="ckeys">
@@ -435,8 +468,8 @@ document.documentElement.classList.add('ldon');requestAnimationFrame(tick);setTi
     <p class="kmain rv" data-en="Every barrier removed from the user's path is an opportunity for the product to grow.">Кожен усунений бар’єр на шляху користувача — це можливість для розвитку продукту.</p>
   </section>
   <nav class="cnav" aria-label="Інші проєкти">
-    <a class="pv" href="../index.html#cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-en="Previous project">Попередній проєкт</span></a>
-    <a class="nx" href="mineco.html"><span data-en="Next project">Наступний проєкт</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <a class="pv" href="tee.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-en="Previous project">Попередній проєкт</span></a>
+    <a class="nx" href="nod.html"><span data-en="Next project">Наступний проєкт</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   </nav>
 </main>
 <footer class="foot" id="contact" aria-label="Контакти">
@@ -653,7 +686,7 @@ const tap=async(x,y)=>{mv(x,y);await W(1150);const[a,b]=P(x,y);ring.style.left=a
 const S=[[940,633,1],[1580,312,2],[1089,607,3],[685,164,4]];const idle=[[1300,560],[1000,820],[1200,520],[1100,640]];
 let st=false;new IntersectionObserver(es=>{if(st||!es[0].isIntersecting)return;st=true;(async()=>{await W(1200);for(;;){for(const [k,[x,y,n]] of S.entries()){await tap(x,y);show(n);await W(400);mv(...idle[k]);await W(1500)}await W(1600);show(0);mv(1400,820);await W(1800)}})()},{threshold:.3}).observe(t);})();
 (()=>{const t=document.querySelector('.rint.d3');if(!t)return;const dim=t.querySelector('.idim'),chb=t.querySelector('.chb'),is=[...t.querySelectorAll('.is')],tall=t.querySelector('.is.tall'),cur=t.querySelector('.icur'),ring=t.querySelector('.iring');
-const P=(x,y)=>[x/14.4+'%',y/9+'%'];const mv=(x,y)=>{const[a,b]=P(x,y);cur.style.left=a;cur.style.top=b};mv(1100,620);
+const P=(x,y)=>[x/15.256+'%',y/9+'%'];const mv=(x,y)=>{const[a,b]=P(x,y);cur.style.left=a;cur.style.top=b};mv(1100,620);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const W=ms=>new Promise(r=>setTimeout(r,ms));let i=0;
 const show=(n,slide)=>{is.forEach((im,k)=>{im.classList.remove('out');im.classList.toggle('fade',!slide);if(k===i&&k!==n)im.classList.add('out');im.classList.toggle('on',k===n)});dim.classList.toggle('on',n===4||n===5);chb.classList.toggle('on',n>=6);i=n};
