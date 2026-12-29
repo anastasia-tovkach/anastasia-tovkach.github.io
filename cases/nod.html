@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nod.AI Note Taker — кейс · Анастасія Товкач</title>
+<meta name="description" content="Кейс: UX-аудит Nod.AI Note Taker, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pad:max(24px,3.4vw);--red:#E3201B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;background:#F8F8F6;color:#111;font:500 17px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+/* lines + grain, same as the main page */
+.lines{position:absolute;z-index:0;inset:0 var(--pad);pointer-events:none;display:flex;justify-content:space-between}
+.lines i{width:1px;height:100%;background:rgba(0,0,0,.05)}
+body::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.05;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;padding:22px var(--pad) 14px;--hg:44px;transition:background .35s,padding .35s,box-shadow .35s}
+header.sc{padding-top:14px;background:rgba(248,248,246,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+.hsp{height:70px}
+.mark{margin-right:auto;font-weight:500;font-size:30px;letter-spacing:-.06em}
+nav{display:flex;gap:var(--hg);font-size:19px;margin-right:var(--hg)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}
+.ul:hover{background-size:100% 1px}
+.hr{display:flex;align-items:center;gap:var(--hg)}
+.lang{display:flex;align-items:center;gap:8px;font-size:19px;color:rgba(0,0,0,.35)}
+.lang button{appearance:none;border:0;background:none;padding:0;color:rgba(0,0,0,.4);font:500 19px/1 Manrope,system-ui,sans-serif;cursor:pointer;transition:color .25s}
+.lang button:hover,.lang button[aria-pressed=true]{color:#111}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:6px;border:1px solid rgba(0,0,0,.4);font-size:19px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.cta:hover{background:#111;color:#fff;border-color:#111}
+@media(max-width:1100px) and (min-width:901px){header{--hg:28px}nav{font-size:17px}}
+@media(max-width:900px){nav{display:none}header{--hg:16px}.lang,.lang button{font-size:15px}}
+@media(max-width:420px){:root{--pad:16px}.cta{padding:0 14px;font-size:14px}}
+/* case hero */
+.chero{position:relative;z-index:1;padding:clamp(96px,15vh,170px) var(--pad) clamp(28px,3vw,44px)}
+.cmeta{display:flex;justify-content:space-between;gap:24px;font-size:clamp(16px,1.4vw,20px);margin-bottom:clamp(14px,1.6vw,24px)}
+.ctitle{margin:0;text-align:center;white-space:nowrap;font-weight:600;letter-spacing:-.045em;line-height:.95;font-size:5.4vw}
+.ctitle span{display:block;overflow:hidden;padding-bottom:.08em}
+.ctitle span i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ready .ctitle span i{transform:none}
+.cmeta span{opacity:0;transform:translateY(12px);transition:opacity .9s .35s,transform .9s .35s cubic-bezier(.2,.8,.2,1)}
+.ready .cmeta span{opacity:1;transform:none}
+.nshot{position:relative;z-index:1;container-type:inline-size;opacity:0;transform:translateY(40px);transition:opacity 1.2s .5s,transform 1.2s .5s cubic-bezier(.2,.8,.2,1)}
+.ready .nshot{opacity:1;transform:none}
+.csc+.cnav{padding-top:clamp(80px,8vw,140px)}
+.cabout p+p{margin-top:20px}
+.nbase{display:block;width:100%;height:auto;background:#1a1426}
+/* transcript area of the screenshot: x 553-1246, y 356-922 of 1925x1083 */
+.nrows{position:absolute;left:calc(553 / 1925 * 100%);width:calc(693 / 1925 * 100%);top:calc(356 / 1083 * 100%);height:calc(566 / 1083 * 100%);overflow:hidden;display:flex;flex-direction:column}
+.nr{position:relative;flex:none;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.nr img{display:block;width:100%;height:auto}
+.nr.on{opacity:1;transform:none}
+.nr i{position:absolute;background:#fff;transition:opacity .12s}
+.nr i.off{opacity:0}
+.nrows.out .nr{opacity:0;transform:none;transition-duration:.6s}
+.cvideo{position:relative;z-index:1;display:block;width:100%;aspect-ratio:1920/1064;object-fit:cover;background:#0d0b1a;opacity:0;transform:translateY(40px);transition:opacity 1.2s .5s,transform 1.2s .5s cubic-bezier(.2,.8,.2,1)}
+.ready .cvideo{opacity:1;transform:none}
+@media(max-width:900px){.ctitle{white-space:normal;line-height:1;font-size:11.5vw}.cmeta{flex-direction:column;gap:4px}}
+/* summary strip */
+.csum{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:32px;padding:clamp(56px,6vw,96px) var(--pad);margin:0}
+.csum div{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.csum.in div{opacity:1;transform:none}
+.csum.in div:nth-child(2){transition-delay:.08s}.csum.in div:nth-child(3){transition-delay:.16s}.csum.in div:nth-child(4){transition-delay:.24s}.csum.in div:nth-child(5){transition-delay:.32s}
+.csum dt{font-weight:400;font-size:15px;color:rgba(0,0,0,.5);margin-bottom:6px}
+.csum dd{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.4}
+@media(max-width:900px){.csum{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 24px}}
+@media(max-width:420px){.csum{grid-template-columns:1fr}}
+/* about project */
+.cabout{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad) clamp(120px,12vw,200px)}
+.cabout .ctext{grid-column:1/3;align-self:stretch;padding-right:32px}
+.cabout .cst{position:sticky;top:14vh}
+.cabout h2{margin:0 0 32px;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.cabout p{margin:0;font-size:24px;line-height:1.35;letter-spacing:.01em;font-weight:500}
+.cabout img{grid-column:3/5;display:block;width:calc(100% + var(--pad));margin-right:calc(var(--pad) * -1);height:auto;aspect-ratio:1;object-fit:cover;background:#1a1426}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ctitle{text-align:left}
+@media(min-width:901px){.ctitle{white-space:normal;font-size:6.43vw!important}}
+@media(max-width:1100px){.cabout h2{font-size:42px}.cabout p{font-size:22px}}
+@media(max-width:900px){.cabout{row-gap:32px}.cabout .ctext,.cabout img{grid-column:1/-1;padding-right:0}.cabout img{width:calc(100% + var(--pad)*2);margin-left:calc(var(--pad) * -1)}.cabout .cst{position:static}.cabout h2{font-size:34px;margin-bottom:20px}.cabout p{font-size:20px}}
+/* contribution + team */
+.ctwo{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad) clamp(140px,14vw,240px)}
+.ctwo article{grid-column:span 2;padding-right:32px}
+.ctwo article+article{padding-right:0}
+.ctwo article:nth-child(2).in{transition-delay:.12s}
+.ctwo h2{margin:0 0 32px;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.ctwo p{margin:0;font-size:24px;line-height:1.35;letter-spacing:.01em;font-weight:500}
+@media(max-width:1100px){.ctwo h2{font-size:42px}.ctwo p{font-size:22px}}
+@media(max-width:900px){.ctwo{row-gap:56px}.ctwo article,.ctwo article+article{grid-column:1/-1;padding:0}.ctwo h2{font-size:34px;margin-bottom:20px}.ctwo p{font-size:20px}}
+/* key challenge */
+.cchal{position:relative;z-index:1;container-type:inline-size;background:#08080a;color:#fff;overflow:hidden}
+.cchal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@media(min-width:901px){.cchal img{aspect-ratio:auto;height:calc(100cqw * 2 / 3 - 200px)}}
+.cchal .ctx{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:0 var(--pad)}
+.cchal .ctx div{grid-column:1/3;padding-right:32px;max-width:640px}
+.cchal h2{margin:0 0 32px;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.cchal p{margin:0;font-size:24px;line-height:1.35;letter-spacing:.01em;font-weight:500;color:rgba(255,255,255,.85)}
+@media(max-width:1100px){.cchal h2{font-size:42px}.cchal p{font-size:20px}}
+@media(max-width:900px){.cchal .ctx{position:static;display:block;padding:40px var(--pad) 56px}.cchal .ctx div{max-width:none;padding:0}.cchal h2{font-size:34px;margin-bottom:20px}.cchal p{font-size:20px}}
+/* work steps (like expertise on the main page) */
+.csteps{position:relative;z-index:1;padding:clamp(120px,12vw,200px) 0 clamp(140px,14vw,240px)}
+.xrow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;padding:clamp(28px,3.4vw,48px) var(--pad);border-bottom:1px solid rgba(0,0,0,.12);isolation:isolate}
+.xrow:first-child{border-top:1px solid rgba(0,0,0,.12)}
+.xrow h3{grid-column:1/3;margin:0;padding-right:32px;font-size:48px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.xrow p{grid-column:3/5;margin:.1em 0 0;font-size:22px;font-weight:400;line-height:1.4;letter-spacing:.01em;color:rgba(17,17,17,.65)}
+@media(max-width:1100px){.xrow h3{font-size:42px}.xrow p{font-size:19px}}
+@media(max-width:900px){.xrow{row-gap:12px}.xrow h3,.xrow p{grid-column:1/-1;padding:0}.xrow h3{font-size:30px}.xrow p{font-size:17px}}
+/* desktop photo + phones overlapping its bottom edge */
+.cmob{position:relative;z-index:1;container-type:inline-size;padding-bottom:clamp(120px,12vw,200px)}
+.cmob .full{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#2a2a35}
+.cmob .phones{position:relative;display:block;width:62cqw;height:auto;margin:calc(62cqw * 952 / 1553 * -.38 + 100px) auto 0}
+@media(max-width:900px){.cmob .phones{width:94cqw;margin-top:calc(94cqw * 952 / 1553 * -.3)}}
+/* key takeaways (dark) */
+.ckeys{position:relative;z-index:1;background:#18181A;color:#fff;padding:clamp(120px,12vw,200px) var(--pad)}
+.ckeys h2{margin:0 0 clamp(48px,5vw,80px);font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.kgrid article{padding:28px 32px 56px;border-left:1px solid rgba(255,255,255,.14)}
+.kgrid article:first-child{border-left:0;padding-left:0}
+.kgrid article:last-child{padding-right:0}
+.knum{display:inline-block;padding:4px 12px;border:1px solid rgba(255,255,255,.22);border-radius:99px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);margin-bottom:clamp(40px,4vw,64px)}
+.kgrid h3{margin:0 0 16px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.kgrid p{margin:0;font-size:19px;font-weight:400;line-height:1.45;letter-spacing:.01em;color:rgba(255,255,255,.65)}
+.kmain{margin:0;padding-top:clamp(64px,7vw,112px);text-align:center;font-size:clamp(28px,3.4vw,48px);line-height:1.2;font-weight:700;letter-spacing:-.02em;max-width:22em;margin-inline:auto}
+@media(max-width:1100px){.kgrid h3{font-size:24px}.kgrid p{font-size:17px}.kgrid article{padding:24px 24px 48px}}
+@media(max-width:900px){.ckeys h2{font-size:34px}.kgrid{grid-template-columns:1fr;border-bottom:0}.kgrid article,.kgrid article:first-child{border-left:0;padding:24px 0 40px;border-bottom:1px solid rgba(255,255,255,.14)}.knum{margin-bottom:24px}.kmain{text-align:left}}
+/* takeaways lines run edge to edge */
+.kgrid{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+@media(max-width:900px){.kgrid{border-top:0}.kgrid article,.kgrid article:first-child{margin-inline:calc(var(--pad) * -1);padding:24px var(--pad) 40px;border-top:1px solid rgba(255,255,255,.14);border-bottom:0}.kgrid article:last-child{border-bottom:1px solid rgba(255,255,255,.14)}}
+/* prev / next project */
+.cnav{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;background:#18181A;color:#fff;padding:clamp(40px,4vw,64px) var(--pad) 0}
+.cnav a{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:500}
+.cnav svg{width:1.1em;height:1.1em;flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cnav a:hover .pv svg,.cnav .pv:hover svg{transform:translateX(-6px)}
+.cnav .nx:hover svg{transform:translateX(6px)}
+@media(max-width:600px){.cnav a{font-size:16px;gap:8px;white-space:nowrap}}
+/* footer copied from the main page, with the coloured background behind it */
+#fluid{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0}
+.veil{position:fixed;inset:0;background:linear-gradient(180deg,rgba(8,4,5,.25) 0%,rgba(8,4,5,.12) 45%,rgba(8,4,5,.45) 100%);pointer-events:none;opacity:0}
+.foot{--sg:clamp(120px,18vh,200px);color:#fff;z-index:1}
+/* ---------- footer ---------- */
+.foot{position:relative;isolation:isolate;padding:var(--sg) var(--pad) 0;overflow:hidden}
+.foot::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#18181A 0%,#18181A 30%,rgba(24,24,26,.96) 40%,rgba(24,24,26,.88) 50%,rgba(24,24,26,.74) 60%,rgba(24,24,26,.55) 70%,rgba(24,24,26,.34) 80%,rgba(24,24,26,.15) 90%,rgba(24,24,26,0) 100%)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.fleft{grid-column:1/3}
+.fmark{display:inline-block;font-size:clamp(80px,9vw,140px);line-height:.9;font-weight:600;letter-spacing:-.06em}
+.soc{list-style:none;margin:clamp(56px,7vw,110px) 0 0;padding:0;display:grid;gap:10px}
+.soc a{display:inline-flex;align-items:center;gap:14px;font-size:clamp(24px,2.3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.soc svg{width:24px;height:24px;flex:none;opacity:.85}
+.fright{grid-column:3/5;padding-left:32px}
+.fright h2{margin:0;font-size:clamp(32px,3.9vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
+.fbtn{display:inline-flex;align-items:center;min-height:56px;margin-top:36px;padding:0 26px;border-radius:6px;background:#EDEDF0;color:#111;font-weight:500;font-size:19px;transition:background .25s,transform .25s}
+.fbtn:hover{background:#fff}
+.fbar{display:flex;justify-content:space-between;gap:24px;margin-top:80px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:14px;color:rgba(255,255,255,.75)}
+.talk{margin:clamp(24px,3vw,48px) 0 0;height:.74em;overflow:hidden;font-size:clamp(90px,22.5vw,440px);line-height:1;font-weight:600;letter-spacing:-.05em;text-align:center;white-space:nowrap;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.92) 35%,rgba(255,255,255,.25) 80%,rgba(255,255,255,.08) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:900px){.fleft,.fright{grid-column:1/-1}.fright{padding-left:0;margin-top:72px;grid-row:1}.fleft{grid-row:2;margin-top:72px}.soc{margin-top:40px}}
+/* research numbers (like the stats in "about me" on the main page) */
+.cstats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad) clamp(140px,14vw,240px)}
+.cstat{padding:0 32px 0 0}
+.cstat b{display:block;font-size:72px;line-height:1;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cstat span{display:block;margin-top:12px;font-size:17px;line-height:1.4;color:rgba(17,17,17,.6);max-width:240px}
+.cstat:nth-child(2).in{transition-delay:.08s}.cstat:nth-child(3).in{transition-delay:.16s}.cstat:nth-child(4).in{transition-delay:.24s}
+@media(max-width:1100px){.cstat b{font-size:60px}}
+@media(max-width:900px){.cstats{grid-template-columns:1fr 1fr;row-gap:40px}.cstat b{font-size:48px}}
+/* in-depth interviews (red photo background) */
+.cint{position:relative;z-index:1;color:#fff;background:#7a0202 url(../img/cases/nod/interviews-bg.webp) center/cover no-repeat;padding:clamp(96px,9vw,160px) var(--pad) clamp(96px,9vw,160px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px;align-items:start}
+.cint::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,0,0,.25),rgba(10,0,0,0) 35%,rgba(10,0,0,.15) 70%,rgba(10,0,0,.55));pointer-events:none}
+.cint>*{position:relative}
+.ihead{grid-column:1/3;grid-row:1}
+.ihead h2{margin:0 0 24px;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.ihead p{margin:0;font-size:20px;line-height:1.45;font-weight:400;color:rgba(255,255,255,.82);max-width:34em}
+.imeta{grid-column:4;grid-row:1;justify-self:end;text-align:right;font-size:15px;color:rgba(255,255,255,.75)}
+.iav{display:block;height:104px;width:auto}
+.av1{grid-column:3;grid-row:2;margin-top:24px}
+.av2{grid-column:4;grid-row:2;justify-self:end;margin-top:-8px}
+.av3{grid-column:1;grid-row:3;margin-top:72px}
+.iq{font-size:16px;line-height:1.5;font-weight:400}
+.iq b{display:block;margin-bottom:10px;font-size:14px;font-weight:400;color:rgba(255,255,255,.7)}
+.iq p{margin:0;max-width:26em}
+.q2{grid-column:3;grid-row:3;margin-top:28px}
+.q1{grid-column:1;grid-row:4;margin-top:40px}
+.q3{grid-column:2;grid-row:4;margin-top:40px}
+.q4{grid-column:4;grid-row:3/5;margin-top:150px}
+.ifinal{grid-column:1/-1;grid-row:5;margin:clamp(80px,8vw,140px) 0 0;font-size:clamp(26px,2.9vw,42px);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.6);max-width:30em}
+html[lang=en] .t-uk,html:not([lang=en]) .t-en{display:none}
+.ifinal em{font-style:normal;color:#fff}
+@media(max-width:1100px){.iq{font-size:15px}.ihead h2{font-size:42px}.ihead p{font-size:18px}}
+@media(max-width:900px){.cint{grid-template-columns:1fr;row-gap:28px}.cint>*{grid-column:1!important;grid-row:auto!important;margin-top:0!important;justify-self:start!important;text-align:left}.ihead h2{font-size:34px}.av2,.av1{display:none}.av3{margin-top:12px!important}.iq{padding-top:8px}.ifinal{margin-top:40px!important}}
+/* problems and solutions */
+.cps{position:relative;z-index:1;padding:clamp(120px,12vw,200px) 0 clamp(140px,14vw,240px)}
+.pshead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad) clamp(48px,5vw,80px)}
+.pshead h2{grid-column:1/3;margin:0;padding-right:32px;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.pshead p{grid-column:3/5;margin:.1em 0 0;font-size:22px;line-height:1.4;font-weight:400;color:rgba(17,17,17,.65)}
+.psrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(32px,3.4vw,48px) var(--pad);border-top:1px solid rgba(0,0,0,.12)}
+.psrow:last-child{border-bottom:1px solid rgba(0,0,0,.12)}
+.psp{grid-column:1/3;padding-right:32px}
+.psn{display:inline-block;padding:3px 11px;border:1px solid rgba(0,0,0,.2);border-radius:99px;font-size:14px;color:rgba(17,17,17,.6);margin-bottom:20px}
+.psp h3{margin:0 0 12px;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.015em}
+.psp p{margin:0;font-size:18px;line-height:1.5;font-weight:400;color:rgba(17,17,17,.65);max-width:34em}
+.pss{grid-column:3/5;padding-top:46px}
+.psl{display:block;font-size:15px;color:rgba(17,17,17,.5);margin-bottom:12px}
+.pss ul{margin:0;padding:0;list-style:none}
+.pss li{position:relative;padding:8px 0 8px 38px;font-size:20px;line-height:1.35}
+.pss li:first-child{padding-top:0}
+.pss li::before{content:"";position:absolute;left:0;top:calc(8px + .675em - 12px);width:24px;height:24px;border-radius:50%;background:#111 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 12.4l3.2 3.1L17 8.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/100% no-repeat}
+.pss li:first-child::before{top:calc(.675em - 12px)}
+@media(max-width:1100px){.pshead h2{font-size:42px}.pshead p{font-size:19px}.psp h3{font-size:26px}.pss li{font-size:18px}}
+@media(max-width:900px){.pshead{row-gap:16px}.pshead h2,.pshead p{grid-column:1/-1;padding:0}.pshead h2{font-size:34px}.psrow{row-gap:24px}.psp,.pss{grid-column:1/-1;padding:0}.psp h3{font-size:24px}.psp p{font-size:16px}.pss li{font-size:17px;padding-left:34px}.pss li::before{width:22px;height:22px;top:calc(8px + .675em - 11px)}.pss li:first-child::before{top:calc(.675em - 11px)}}
+/* two screens side by side, each with its own caption */
+.cpair{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding-bottom:clamp(140px,14vw,240px)}
+.cpair figure{margin:0}
+.cpair img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#15162a}
+.cpair figcaption{padding:24px 32px 0 var(--pad);max-width:calc(560px + var(--pad))}
+.cpair figure+figure figcaption{padding-right:var(--pad)}
+.cpair p{margin:0;font-size:20px;line-height:1.45;font-weight:400;color:#111}
+.cpair p+p{margin-top:12px}
+@media(max-width:1100px){.cpair p{font-size:18px}}
+@media(max-width:900px){.cpair{grid-template-columns:1fr;row-gap:48px}.cpair figcaption,.cpair figure+figure figcaption{padding:20px var(--pad) 0}.cpair p{font-size:17px}}
+/* screen context: photo with text on the empty left side */
+.csc{position:relative;z-index:1;background:#050806;color:#fff;container-type:inline-size}
+.csc img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.csc .sctx{position:absolute;inset:0 0 calc(190 / 1080 * 100%) 0;display:flex;align-items:flex-end;padding:0 var(--pad)}
+.csc .sctx p{margin:0;max-width:calc(37cqw - var(--pad));font-size:20px;line-height:1.45;font-weight:400;letter-spacing:.01em;color:rgba(255,255,255,.8)}
+.csc .sctx p+p{margin-top:12px}
+.csc .sctx>div{margin-bottom:-.2em}
+@media(max-width:1100px){.csc .sctx p{font-size:18px}}
+@media(max-width:900px){.csc .sctx{position:static;display:block;padding:32px var(--pad) 48px}.csc .sctx p{max-width:none;font-size:17px}.csc .sctx>div{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.ctitle span i,.cmeta span,.cvideo,.nshot,.csum div,.rv{transform:none!important;opacity:1!important}}
+.cta svg,.fbtn svg{width:1.1em;height:1.1em;flex:none}.fbtn,.cta{gap:10px}
+</style>
+<style id="ldcss">
+#ld{position:fixed;inset:0;z-index:9999;background:var(--ldbg);color:var(--ldfg);font-family:Manrope,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1) .15s}
+#ld.done{clip-path:inset(0 0 100% 0)}
+#ld .ldw{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;transition:transform 1s cubic-bezier(.76,0,.24,1),opacity .6s .2s}
+#ld.done .ldw{transform:scale(1.15) translateY(-30px);opacity:0}
+#ld .ldlogo{position:relative;font-size:clamp(120px,20vw,300px);font-weight:700;letter-spacing:-.06em;line-height:.9;opacity:0;animation:ldin .9s cubic-bezier(.2,.8,.2,1) forwards}
+#ld .ldlogo .o{color:transparent;-webkit-text-stroke:1.5px var(--ldst)}
+#ld .ldlogo .f{position:absolute;inset:0;color:var(--ldfg);clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0)}
+#ld .ldlogo .f::after{content:"";position:absolute;left:0;right:0;top:calc((1 - var(--p,0)) * 100%);height:2px;margin-top:-1px;background:#1FC77A;box-shadow:0 0 18px #1FC77A;opacity:calc(1 - var(--p,0))}
+#ld .ldmeta{display:flex;gap:14px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:ldin .9s cubic-bezier(.2,.8,.2,1) .25s forwards}
+#ld .ldmeta em{font-style:normal;opacity:.5}
+#ld .ldmeta .ldn{min-width:3.2em;color:#0BA360;font-variant-numeric:tabular-nums;text-align:right}
+#ld .ldmeta i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.35}
+@keyframes ldin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#ld{transition:opacity .3s}#ld.done{clip-path:none;opacity:0}#ld .ldlogo,#ld .ldmeta{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div id="ld" style="--ldbg:#F8F8F6;--ldfg:#111;--ldst:rgba(0,0,0,.22)" aria-hidden="true"><div class="ldw"><div class="ldlogo"><span class="o">AT</span><span class="f">AT</span></div><div class="ldmeta"><em data-en="Anastasiia Tovkach">Анастасія Товкач</em><i></i><em>Portfolio</em><i></i><span class="ldn"><b style="font-weight:inherit">0</b>%</span></div></div></div>
+<script>(()=>{const l=document.getElementById('ld'),b=l,n=l.querySelector('.ldn b');let p=0,real=0,force=0,t0=performance.now();const seen=sessionStorage.getItem('ldseen');const min=seen?500:1400;
+const imgs=[...document.images].filter(i=>i.loading!=='lazy');const tick=()=>{const done=imgs.filter(i=>i.complete).length;real=imgs.length?done/imgs.length:1;if(force||document.readyState==='complete')real=1;const tgt=Math.min(real,(performance.now()-t0)/min);p+=(tgt-p)*.18;if(tgt>=1&&p>.995)p=1;b.style.setProperty('--p',p);n.textContent=Math.round(p*100);
+if(p>=1){sessionStorage.setItem('ldseen',1);setTimeout(()=>{l.classList.add('done');document.documentElement.classList.remove('ldon');setTimeout(()=>l.remove(),1400)},150);return}requestAnimationFrame(tick)};
+document.documentElement.classList.add('ldon');requestAnimationFrame(tick);setTimeout(()=>{force=1},6000);})();</script>
+
+<canvas id="fluid" aria-hidden="true"></canvas><div class="veil"></div>
+<div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <a class="mark" href="../index.html" aria-label="На головну">АТ</a>
+  <nav aria-label="Розділи"><a class="ul" href="../index.html#cases" data-en="Work">Кейси</a><a class="ul" href="../index.html#about" data-en="About">Про мене</a><a class="ul" href="../index.html#contact" data-en="Contact">Контакти</a></nav>
+  <div class="hr">
+    <div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" aria-pressed="true">UA</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <a class="cta" href="https://t.me/anastasialakhno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 3.6 2.9 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.3c.2-1-.8-1.8-1.8-1.3z"/><path d="m7.6 14 10-6.6-7.5 7.9"/></svg><span data-en="Get in touch">Зв'язатися зі мною</span></a>
+  </div>
+</header>
+<div class="hsp" aria-hidden="true"></div>
+
+<main>
+  <section class="chero">
+    <div class="cmeta"><span>2026</span><span>Product Discovery &amp; UX</span></div>
+    <h1 class="ctitle"><span><i>Nod.AI Note Taker</i></span></h1>
+  </section>
+  <div class="nshot" role="img" aria-label="Інтерфейс Nod.AI Note Taker: транскрипт зустрічі, рядки якого з'являються по черзі">
+    <img class="nbase" src="../img/cases/nod/base.webp" alt="" width="1925" height="1083">
+    <div class="nrows">
+      <img src="../img/cases/nod/r0.webp" alt=""><img src="../img/cases/nod/r1.webp" alt=""><img src="../img/cases/nod/r2.webp" alt=""><img src="../img/cases/nod/r3.webp" alt=""><img src="../img/cases/nod/r4.webp" alt=""><img src="../img/cases/nod/r5.webp" alt=""><img src="../img/cases/nod/r6.webp" alt="">
+    </div>
+  </div>
+  <dl class="csum">
+    <div><dt data-en="My role">Моя роль</dt><dd>Product Designer</dd></div>
+    <div><dt data-en="Client">Клієнт</dt><dd data-en="NOD — AI assistant for recording meetings">NOD — AI-асистент для запису зустрічей</dd></div>
+    <div><dt data-en="Timeline">Тривалість</dt><dd data-en="1.5 months">1,5 місяці</dd></div>
+    <div><dt data-en="Team">Команда</dt><dd data-en="4 people">4 людини</dd></div>
+    <div><dt data-en="Tools">Інструменти</dt><dd>Figma<br>Claude<br>ChatGPT</dd></div>
+  </dl>
+  <section class="cabout">
+    <div class="ctext"><div class="cst rv"><h2 data-en="The problem">Проблема</h2><p data-en="The existing NOD interface had a number of UX flaws that made the product harder to use. Unclear navigation, a weak information hierarchy and complex interaction flows reduced the app's usability.">Існуючий інтерфейс NOD мав низку UX-недоліків, які ускладнювали взаємодію з продуктом. Неочевидна навігація, недостатньо чітка ієрархія інформації та складні сценарії взаємодії знижували зручність використання застосунку.</p><p data-en="This created the need to rethink the user experience, simplify the main flows and improve the structure of the interface.">Це створювало потребу в переосмисленні користувацького досвіду, спрощенні основних сценаріїв та покращенні структури інтерфейсу.</p></div></div>
+    <img class="rv" src="../img/cases/nod/about.webp" alt="NOD під час відеодзвінка: нотатки зустрічі та учасники стендапу" width="1400" height="1400" loading="lazy">
+  </section>
+  <section class="cstats">
+    <div class="cstat rv"><b data-n="10">10</b><span data-en="competitors">конкурентів</span></div>
+    <div class="cstat rv"><b data-n="14">14</b><span data-en="in-depth interviews">глибинних інтерв'ю</span></div>
+    <div class="cstat rv"><b data-n="3">3</b><span data-en="key problems">основні проблеми</span></div>
+    <div class="cstat rv"><b data-n="3">3</b><span data-en="testing iterations">ітерації тестування</span></div>
+  </section>
+  <section class="cint">
+    <div class="ihead rv"><h2 data-en="In-depth interviews">Глибинні інтерв’ю</h2><p data-en="We ran in-depth interviews to explore how people use AI note-takers and to understand their needs, behaviour patterns and barriers. We paid special attention to recording meetings, organising notes and working with AI features.">Ми провели глибинні інтерв’ю, щоб дослідити досвід користувачів у роботі з AI-нотатниками, зрозуміти їхні потреби, поведінкові патерни та бар’єри. Особливу увагу приділили сценаріям запису зустрічей, організації нотаток та взаємодії з AI-функціоналом.</p></div>
+    <div class="imeta" data-en="14 interviews">14 інтерв’ю</div>
+    <img class="iav av1 rv" src="../img/cases/nod/av1.webp" alt="" width="100" height="100" loading="lazy">
+    <img class="iav av2 rv" src="../img/cases/nod/av2.webp" alt="" width="169" height="100" loading="lazy">
+    <img class="iav av3 rv" src="../img/cases/nod/av3.webp" alt="" width="236" height="100" loading="lazy">
+    <div class="iq q1 rv"><b data-en="Project Manager">Project Manager</b><p data-en="«Overall, there are two reasons why I need a transcript. The first is to record that someone promised something, so I have an argument. The second is to organise information, since there's a lot of new information for me…»">«Загалом цінності, чому мені потрібна розшифровка, є дві. Перша — це зафіксувати, що от хтось щось пообіцяв, і це в мене є аргумент. А друге — це організувати інформацію, якої дуже багато нової для мене…»</p></div>
+    <div class="iq q2 rv"><b data-en="NOD user">Користувач NOD</b><p data-en="«It annoys me how it flashes when the meeting ends and I haven't turned it off.»">«Мене бісить, як він миготить, коли закінчується мітинг, а я його не виключила.»</p></div>
+    <div class="iq q3 rv"><b data-en="Former NOD user">Минулий користувач NOD</b><p data-en="«Well, I'm also trying to answer that question in my head, and… I think since I didn't feel any particular value, I didn't start… and didn't renew the subscription.»">«Ну ось, я теж намагаюся відповісти на це запитання у своїй голові, і… думаю, що оскільки я не відчула якоїсь особливої цінності, то й не почала… і не продовжила підписку.»</p></div>
+    <div class="iq q4 rv"><b data-en="Sales Manager">Sales Manager</b><p data-en="«It has to record very quickly, because you also need to talk with the client, present the product and generally keep in touch with them. You can't sit there writing all the time, otherwise you won't communicate well with the client, because you'll be busy remembering what they say.»">«Дуже швидко записувати, тому що потрібно ще й комунікувати з клієнтом, і розповідати про продукт, і в цілому нормально контактувати з клієнтом. Ти ж не можеш весь час сидіти і щось записувати, і тоді вийде так, що ти, в принципі, не будеш добре комунікувати з клієнтом, тому що будеш запам'ятовувати, що він говорить.»</p></div>
+    <p class="ifinal rv"><span class="t-uk">Користувачі прагнуть <em>автоматизувати</em> рутинні процеси, <em>швидко знаходити</em> важливу інформацію та <em>структурувати</em> результати зустрічей. Водночас для них важливо зберігати <em>контроль</em> над згенерованим контентом і взаємодіяти з продуктом <em>без зайвих дій</em>. <em>Простота навігації</em>, <em>довіра до AI</em> та <em>доступність</em> ключових функцій є важливими складовими користувацького досвіду.</span><span class="t-en">Users want to <em>automate</em> routine work, <em>quickly find</em> important information and <em>structure</em> meeting outcomes. At the same time, it matters to them to keep <em>control</em> over generated content and to use the product <em>without extra steps</em>. <em>Simple navigation</em>, <em>trust in AI</em> and <em>accessible</em> key features are essential parts of the user experience.</span></p>
+  </section>
+  <section class="cps">
+    <div class="pshead rv"><h2 data-en="Problems and solutions">Проблеми та рішення</h2><p data-en="Based on the interviews, personas and customer journey maps, we identified the key pain points and in brainstorms chose the solutions that got the most votes from the team.">На основі інтерв’ю, персон і карт шляху користувача ми виділили ключові болі, а на брейнштормах обрали рішення, які отримали найбільше голосів команди.</p></div>
+    <div class="psrow rv"><div class="psp"><span class="psn">01</span><h3 data-en="Mixed languages">Змішані мови</h3><p data-en="Meetings switch between Ukrainian, Russian and English. Transcribers get lost, mix up brands and numbers, so every point has to be checked by hand.">Зустрічі йдуть українською, російською та англійською впереміш. Транскрибатори губляться, плутають бренди й цифри, і кожен пункт доводиться перевіряти вручну.</p></div><div class="pss"><span class="psl" data-en="Solution">Рішення</span><ul><li data-en="Accurate transcription of the meeting language, terms and names">Точна транскрибація мови зустрічі, термінів і назв</li><li data-en="A glossary of the company's own terms">Словничок власних термінів компанії</li><li data-en="Editing unclear words right in the transcript">Редагування незрозумілих слів прямо в транскрипті</li></ul></div></div>
+    <div class="psrow rv"><div class="psp"><span class="psn">02</span><h3 data-en="A forgotten recording">Забутий запис</h3><p data-en="“I must not forget to turn on recording” came up in almost every interview. After the meeting the widget kept flashing, and it wasn't clear how to stop it.">«Треба не забути ввімкнути запис» звучало майже в кожному інтерв'ю. А після мітингу віджет продовжував миготіти, і його було незрозуміло, як зупинити.</p></div><div class="pss"><span class="psl" data-en="Solution">Рішення</span><ul><li data-en="Start recording with one button or a shortcut">Початок запису однією кнопкою або шорткатом</li><li data-en="A gentle reminder and a clear recording status">Ненав'язливе нагадування і явний статус запису</li><li data-en="Transcription stops automatically after the meeting">Автоматичне завершення транскрибації після мітингу</li></ul></div></div>
+    <div class="psrow rv"><div class="psp"><span class="psn">03</span><h3 data-en="Distrust of the summary">Недовіра до саммарі</h3><p data-en="Users were afraid AI would invent things that weren't said or miss the key decision. So they copied the text into ChatGPT or Claude and rewrote the summary themselves.">Користувачі боялися, що AI вигадає те, чого не було, або пропустить головне рішення. Тому копіювали текст у ChatGPT чи Claude і переписували саммарі самі.</p></div><div class="pss"><span class="psl" data-en="Solution">Рішення</span><ul><li data-en="Each summary point links to its moment in the transcript">Кожен пункт саммарі з посиланням на момент у транскрипті</li><li data-en="Regenerate the whole summary or a single point">Перегенерація всього саммарі або окремого пункту</li><li data-en="Mark something as important with one click during the meeting">Позначка «важливо» одним кліком під час мітингу</li></ul></div></div>
+    <div class="psrow rv"><div class="psp"><span class="psn">04</span><h3 data-en="Moving results by hand">Ручне перенесення результатів</h3><p data-en="After the meeting, tasks were moved to the task manager by hand, the summary was sent to colleagues and docs were updated separately. “Copying into four places again.”">Після зустрічі задачі вручну переносили в таск-менеджер, саммарі надсилали колегам, документацію оновлювали окремо. «Знову копіювати в чотири місця».</p></div><div class="pss"><span class="psl" data-en="Solution">Рішення</span><ul><li data-en="Integrations with work tools">Інтеграції з робочими інструментами</li><li data-en="Copy the transcript with one button">Копіювання транскрипту однією кнопкою</li><li data-en="Tasks with deadline reminders">Задачі з нагадуваннями про дедлайни</li></ul></div></div>
+    <div class="psrow rv"><div class="psp"><span class="psn">05</span><h3 data-en="Information gets lost between meetings">Інформація губиться між зустрічами</h3><p data-en="With 12–25 meetings a week it's hard to remember agreements and prepare for the next ones. Finding something in past meetings took too long.">При 12–25 зустрічах на тиждень складно пам'ятати домовленості й готуватися до наступних. Шукати потрібне в минулих мітингах було довго.</p></div><div class="pss"><span class="psl" data-en="Solution">Рішення</span><ul><li data-en="Search the transcript and all meetings in a project">Пошук по транскрипту і по всіх зустрічах проєкту</li><li data-en="Filters by date and project on the Memory page">Фільтри за датою та проєктом на сторінці Memory</li><li data-en="A pre-meeting brief built from past summaries">Бриф до зустрічі з минулих саммарі</li></ul></div></div>
+    <div class="psrow rv"><div class="psp"><span class="psn">06</span><h3 data-en="The product's main feature is unclear">Незрозуміла головна фіча продукту</h3><p data-en="Former users didn't feel much value and didn't renew. Features like ambient context went unnoticed, and privacy concerns scared people off.">Колишні користувачі не відчули особливої цінності й не продовжили підписку. Функції на кшталт ембієнт-контексту залишалися непоміченими, а питання приватності лякали.</p></div><div class="pss"><span class="psl" data-en="Solution">Рішення</span><ul><li data-en="Onboarding with real use cases">Онбординг з прикладами використання</li><li data-en="Explaining that data isn't stored and apps can be excluded">Пояснення, що дані не зберігаються і додатки можна виключити</li><li data-en="Testimonials and a features block on the landing page">Відгуки та блок про можливості на лендингу</li></ul></div></div>
+  </section>
+  <section class="cpair">
+    <figure class="rv"><img src="../img/cases/nod/modes.webp" alt="Вікно режимів саммарі в NOD: General, Interview, Sales call, 1:1, Standup і створення власного режиму" width="960" height="960" loading="lazy"><figcaption><p data-en="In this window we gathered the settings for full regeneration.">У цьому вікні ми зібрали налаштування повної перегенерації.</p><p data-en="For example, for an interview it's the candidate's background and recommendations; for a standup it's progress, blockers and next steps.">Наприклад, для інтерв’ю — досвід кандидата й рекомендації, для стендапу — прогрес, перешкоди та наступні кроки.</p></figcaption></figure>
+    <figure class="rv"><img src="../img/cases/nod/search.webp" alt="Пошук за ключовим словом у транскрипті NOD з підсвіченими збігами" width="960" height="960" loading="lazy"><figcaption><p data-en="We added keyword search at the top of the transcript, because most of the users we interviewed trust verbatim speech more than an AI interpretation.">Реалізували пошук за ключовими словами, який знаходиться у верхній частині транскрипту, оскільки більшість опитаних користувачів більше довіряють дослівному мовленню, ніж інтерпретації штучного інтелекту.</p></figcaption></figure>
+  </section>
+  <section class="csc">
+    <img src="../img/cases/nod/screen-context.webp" alt="Сторінка Screen context у NOD: як функція читає вікно, зберігає лише текст і відповідає з тим, що ви бачили" width="1920" height="1080" loading="lazy">
+    <div class="sctx"><div class="rv"><p data-en="We deliberately don't add a separate onboarding at the start, when people don't see the value yet.">Ми свідомо не робимо окремий онбординг на старті, коли людина ще не бачить цінності.</p><p data-en="Instead, a hint appears on the summary page once the user already has a result: “Give NOD more context”. From there they can turn the feature on right away or see how it works.">Натомість підказка з’являється на сторінці саммарі, коли користувач уже отримав результат: «Дай NOD більше контексту». Звідси можна одразу ввімкнути функцію або подивитися, як вона працює.</p></div></div>
+  </section>
+  <section class="ckeys">
+    <h2 class="rv" data-en="Key takeaways">Ключові висновки</h2>
+    <div class="kgrid">
+      <article class="rv"><span class="knum">01</span><h3 data-en="Simplicity matters more than the number of features">Простота важливіша за кількість функцій</h3><p data-en="The product's key capabilities must be clear and easy to reach.">Ключові можливості продукту мають бути зрозумілими та доступними.</p></article>
+      <article class="rv"><span class="knum">02</span><h3 data-en="Control builds trust in AI">Контроль формує довіру до AI</h3><p data-en="Users should understand how the AI works and be able to manage what it produces.">Користувачі повинні розуміти, як працює штучний інтелект, та мати можливість керувати результатами його роботи.</p></article>
+      <article class="rv"><span class="knum">03</span><h3 data-en="Automation shouldn't create new barriers">Автоматизація не повинна створювати нові бар’єри</h3><p data-en="AI should reduce the number of steps, not ask the user for extra effort.">AI має скорочувати кількість дій, а не вимагати від користувача додаткових зусиль.</p></article>
+    </div>
+    <p class="kmain rv" data-en="The priority was a convenient user experience in which technology simplifies work processes.">Пріоритетом став зручний користувацький досвід, у якому технології спрощують робочі процеси.</p>
+  </section>
+  <nav class="cnav" aria-label="Інші проєкти">
+    <a class="pv" href="../index.html#cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span data-en="Previous project">Попередній проєкт</span></a>
+    <a class="nx" href="tee.html"><span data-en="Next project">Наступний проєкт</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </nav>
+</main>
+<footer class="foot" id="contact" aria-label="Контакти">
+  <div class="fgrid">
+    <div class="fleft">
+      <span class="fmark" aria-hidden="true">АТ</span>
+      <ul class="soc">
+        <li><a class="ul" href="https://www.linkedin.com/in/anastasia-tovkach-b674b12a8/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="4"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2c0-1.4.9-2.3 2.1-2.3s1.9.8 1.9 2.3V16M11.5 10.5V16"/></svg>LinkedIn</a></li>
+        <li><a class="ul" href="https://www.instagram.com/anastasia_lahno/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Instagram</a></li>
+        <li><a class="ul" href="https://t.me/anastasialakhno" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 3.6 2.9 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.3c.2-1-.8-1.8-1.8-1.3z"/><path d="m7.6 14 10-6.6-7.5 7.9"/></svg>Telegram</a></li>
+      </ul>
+    </div>
+    <div class="fright">
+      <h2 data-en="Your next product challenge. My next story.">Ваш наступний продуктовий виклик. Моя наступна історія.</h2>
+      <a class="fbtn" href="https://t.me/anastasialakhno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 3.6 2.9 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.3c.2-1-.8-1.8-1.8-1.3z"/><path d="m7.6 14 10-6.6-7.5 7.9"/></svg><span data-en="Get in touch">Зв'язатися зі мною</span></a>
+    </div>
+  </div>
+  <div class="fbar"><span>© 2026</span><span>Designed in Ukraine</span></div>
+  <p class="talk" aria-hidden="true">Let's Talk</p>
+</footer>
+
+<script>
+{
+const t=document.querySelector('.ctitle'),i=t.querySelector('i');
+const fit=()=>{if(innerWidth<=900){t.style.fontSize='';return}t.style.fontSize='100px';const w=t.clientWidth,rg=document.createRange();rg.selectNodeContents(i);const tw=rg.getBoundingClientRect().width;t.style.fontSize=(100*w/tw*.995).toFixed(2)+'px'};
+const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.uk=e.textContent);
+const btns=[...document.querySelectorAll('.lang button')];
+const setL=l=>{els.forEach(e=>e.textContent=l==='en'?e.dataset.en:e.dataset.uk);document.documentElement.lang=l==='en'?'en':'uk';btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lng',l)}catch(e){};fit()};
+btns.forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('lng')}catch(e){}if(saved!=='uk')setL('en');
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+requestAnimationFrame(()=>setTimeout(()=>document.documentElement.classList.add('ready'),60));
+/* transcript: each reply is "typed" word by word, then the next one starts */
+{const box=document.querySelector('.nrows'),D=[[86,[[7,39,22,57],[23,39,86,57],[87,39,127,57],[127,39,147,57],[148,39,181,57],[182,39,197,57],[198,39,247,57],[248,39,271,57],[272,39,333,57],[333,39,381,57],[381,39,425,57],[426,39,450,57],[450,39,497,57],[497,39,523,57],[523,39,547,57],[548,39,591,57],[6,56,61,76]]],[86,[[7,39,26,57],[27,39,54,57],[54,39,90,57],[91,39,123,57],[124,39,175,57],[175,39,198,57],[199,39,238,57],[240,39,261,57],[261,39,320,57],[320,39,369,57],[370,39,433,57],[433,39,477,57],[478,39,503,57],[504,39,527,57],[528,39,574,57],[574,39,590,57],[591,39,615,57],[7,56,66,76],[66,56,98,76],[99,56,122,76],[123,56,179,76],[180,56,186,76],[187,56,216,76],[216,56,232,76],[232,56,268,76],[269,56,292,76],[292,56,321,76],[322,56,373,76],[374,56,392,76],[392,56,403,76],[404,56,472,76]]],[86,[[7,39,41,57],[41,39,51,57],[52,39,110,57],[112,39,146,57],[146,39,162,57],[162,39,195,57],[197,39,230,57],[230,39,284,57],[284,39,307,57],[307,39,359,57],[360,39,409,57],[411,39,469,57],[471,39,556,57],[557,39,601,57],[602,39,624,57],[625,39,654,57],[6,56,45,76],[45,56,80,76],[81,56,115,76],[116,56,151,76]]],[86,[[6,39,25,57],[26,39,60,57],[62,39,90,57],[91,39,127,57],[127,39,145,57],[146,39,162,57],[162,39,185,57],[186,39,236,57],[237,39,259,57],[260,39,306,57],[306,39,328,57],[329,39,365,57],[365,39,418,57],[419,39,473,57],[473,39,494,57],[494,39,580,57],[581,39,606,57],[607,39,635,57],[6,56,56,76],[57,56,75,76],[75,56,127,76],[129,56,164,76],[165,56,188,76],[189,56,251,76],[252,56,292,76]]],[86,[[6,39,55,57],[55,39,104,57],[105,39,154,57],[155,39,176,57],[176,39,259,57],[259,39,295,57],[296,39,319,57],[320,39,326,57],[327,39,403,57],[404,39,449,57],[449,39,485,57],[486,39,503,57],[504,39,567,57],[568,39,612,57],[7,56,61,76],[61,56,82,76],[82,56,131,76],[132,56,161,76],[162,56,184,76],[186,56,215,76],[215,56,264,76],[265,56,298,76],[299,56,342,76],[342,56,365,76],[366,56,417,76],[418,56,469,76],[470,56,509,76]]],[86,[[6,39,57,57],[58,39,90,57],[91,39,146,57],[146,39,169,57],[169,39,200,57],[201,39,248,57],[248,39,264,57],[264,39,317,57],[318,39,376,57],[377,39,393,57],[394,39,417,57],[417,39,443,57],[444,39,493,57],[494,39,554,57],[555,39,573,57],[7,56,89,76],[90,56,108,76],[108,56,131,76],[132,56,157,76],[158,56,174,76],[174,56,197,76],[198,56,236,76]]],[44,[[7,39,13,44],[13,39,22,44],[80,39,86,44],[87,39,98,44],[106,39,112,44],[175,39,181,44],[183,39,188,44],[203,39,212,44],[249,39,259,44],[297,39,303,44],[315,39,326,44],[374,39,379,44],[389,39,394,44],[401,39,406,44],[427,39,437,44],[450,39,456,44],[471,39,476,44],[490,39,495,44],[517,39,523,44],[524,39,535,44],[548,39,553,44],[580,39,586,44]]]];
+const rows=[...box.querySelectorAll('img')].map((im,k)=>{const w=document.createElement('div');w.className='nr';im.replaceWith(w);w.appendChild(im);const [h,ws]=D[k];
+ const cov=ws.map(([x0,y0,x1,y1])=>{const c=document.createElement('i');c.style.cssText=`left:${x0/6.93}%;top:${y0/h*100}%;width:${(x1-x0)/6.93}%;height:${(y1-y0)/h*100}%`;w.appendChild(c);return c});return{w,cov}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){rows.forEach(r=>{r.w.classList.add('on');r.cov.forEach(c=>c.classList.add('off'))})}else{let vis=false,tm=0;
+const reset=()=>{box.classList.remove('out');rows.forEach(r=>{r.w.classList.remove('on');r.cov.forEach(c=>c.classList.remove('off'))})};
+const run=()=>{reset();let i=0,j=0;
+ const step=()=>{if(!vis){tm=0;return}if(i>=rows.length){tm=setTimeout(()=>{box.classList.add('out');tm=setTimeout(run,800)},3000);return}
+  const r=rows[i];if(j===0&&!r.w.classList.contains('on')){r.w.classList.add('on');tm=setTimeout(step,300);return}
+  if(j<r.cov.length){r.cov[j++].classList.add('off');tm=setTimeout(step,i===rows.length-1?35:70);return}
+  i++;j=0;tm=setTimeout(step,350)};tm=setTimeout(step,900)};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;clearTimeout(tm);run()}else if(!v){vis=false;clearTimeout(tm)}},{threshold:.25}).observe(box)}}
+
+/* count-up numbers */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,t0=performance.now(),d=1400;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const f=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v;if(k<1)requestAnimationFrame(f)};b.textContent=0;requestAnimationFrame(f)}),{threshold:.6});
+ document.querySelectorAll('.cstat b').forEach(b=>io.observe(b));}
+const cs=document.querySelector('.csum');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cs.classList.add('in');io.disconnect()}}),{threshold:.3});io.observe(cs)}else cs.classList.add('in');
+
+
+const rv=[...document.querySelectorAll('.rv')];if('IntersectionObserver'in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});rv.forEach(e=>io2.observe(e))}else rv.forEach(e=>e.classList.add('in'));
+
+}
+(()=>{const h=document.querySelector('header');if(!h)return;const f=()=>h.classList.toggle('sc',scrollY>8);f();addEventListener('scroll',f,{passive:true})})();
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('fluid');
+const t0=Math.random()*40;
+/* the coloured background shows only behind the footer */
+{const fl=[cv,document.querySelector('.veil')],ft=document.querySelector('.foot');const f=()=>{const vh=innerHeight,ftT=ft.getBoundingClientRect().top,on=ftT<vh;
+ fl.forEach(e=>{e.style.opacity=on?1:0;e.style.clipPath=on?`inset(${Math.max(0,ftT).toFixed(0)}px 0 0 0)`:'none'});window.__bgHidden=!on};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();}
+/* ---------- WebGL: stripes + water ripples that follow the cursor ---------- */
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false,depth:false,stencil:false});
+const ok=gl&&gl.getExtension('EXT_color_buffer_float');
+if(ok){
+const VS=`#version 300 es
+in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}`;
+const SIM=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform sampler2D P,C;uniform vec2 tx,ptr,pp;uniform float vel,asp,rad;
+void main(){
+ float c=texture(C,v).r,p=texture(P,v).r;
+ float a=(texture(C,v-vec2(tx.x,0)).r+texture(C,v+vec2(tx.x,0)).r+texture(C,v-vec2(0,tx.y)).r+texture(C,v+vec2(0,tx.y)).r)*.25;
+ float w=mix(c,a*2.-p,.5)*.93;
+ if(vel>.0001){float m=0.;for(int i=0;i<=8;i++){vec2 d=v-mix(pp,ptr,float(i)/8.);d.x*=asp;float s=smoothstep(rad,0.,length(d));m=max(m,s*s);}
+  w+=m*.24*min(vel*10.,1.);}
+ o=vec4(clamp(w,-1.,1.),0,0,1);}`;
+const SHOW=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform sampler2D F;uniform vec2 tx,res;uniform float t,shift,stretch,P;
+const vec3 WP[9]=vec3[9](vec3(3,1,2),vec3(22,2,4),vec3(70,4,7),vec3(140,9,10),vec3(196,22,14),vec3(228,52,18),vec3(244,110,34),vec3(250,175,80),vec3(255,225,170));
+const vec3 CP[6]=vec3[6](vec3(3,2,6),vec3(30,8,40),vec3(60,30,90),vec3(70,120,140),vec3(130,200,200),vec3(200,240,235));
+vec3 pw(float x){x=clamp(x,0.,.999)*8.;int i=int(x);return mix(WP[i],WP[i+1],fract(x));}
+vec3 pcl(float x){x=clamp(x,0.,.999)*5.;int i=int(x);return mix(CP[i],CP[i+1],fract(x));}
+vec3 aura(vec2 q){
+ float x=q.x,y=q.y;
+ float u=x+.03*sin(y*3.+x*5.+t*.25);
+ float a=sin(u*13.+t*.2)*.45+sin(u*23.-t*.15+1.3)*.35+sin(u*41.+t*.1+2.)*.2;
+ float env=.5+.5*sin(y*7.5+u*11.-t*.35+sin(u*19.)*1.5)*cos(y*3.1-u*5.+t*.2);
+ float vv=smoothstep(-.95,.85,a)*(.5+.72*env)*(1.15-.35*y);
+ vec3 c=pw(vv);
+ float tw=smoothstep(.55,.8,x+.1*sin(u*6.-t*.15))*smoothstep(.35,.8,vv);
+ return mix(c,pcl(vv*1.05),tw)/255.;}
+vec2 glass(vec2 s,out float f){
+ float fx=s.x*res.x/P,cell=floor(fx);f=fract(fx);
+ float d=-pow(1.5*f,3.)*.35+(.5-shift)*1.6;
+ float sx=(cell+f*.85+d+.3)*P/res.x;
+ float e=1.-smoothstep(0.,.5,f)*smoothstep(1.,.5,f);e*=e;
+ return vec2(sx,mix(s.y,.5,(.35+stretch)*e));}
+void main(){
+ float hl=texture(F,v-vec2(tx.x,0)).r,hr=texture(F,v+vec2(tx.x,0)).r,hb=texture(F,v-vec2(0,tx.y)).r,ht=texture(F,v+vec2(0,tx.y)).r;
+ vec3 n=normalize(vec3((hl-hr)*30.,(hb-ht)*30.,1.));
+ float dev=length(n.xy);
+ vec2 s=vec2(v.x,1.-v.y)+vec2(n.x,-n.y)*.05;
+ float f;vec2 g=glass(s,f);
+ float ab=.01*(abs(n.x)+abs(n.y));
+ vec3 c=vec3(aura(g+vec2(ab,0)).r,aura(g).g,aura(g-vec2(ab,0)).b);
+ c*=1.-.42*pow(f,1.3);
+ float w=fwidth(s.x*res.x/P)*1.5;
+ c+=(1.-smoothstep(0.,w,f))*.10;
+ c*=1.-.75*smoothstep(.6,1.,s.y);
+ float rm=smoothstep(.01,.1,dev);
+ c+=pow(max(dot(n,normalize(vec3(.25,.25,1.))),0.),8.)*0.*rm+pow(1.-n.z,2.)*.05*rm;
+ o=vec4(c,1);}`;
+const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
+const prog=fs=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}};
+const sim=prog(SIM),show=prog(SHOW);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+let W,H,SW,SH,tex=[],fbo=[];
+const mk=()=>{const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,SW,SH,0,gl.RGBA,gl.HALF_FLOAT,null);
+ for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+ const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return[tx,f]};
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=Math.round(innerWidth*d);H=Math.round(innerHeight*d);cv.width=W;cv.height=H;
+ SW=Math.max(64,Math.round(innerWidth/3));SH=Math.max(64,Math.round(innerHeight/3));tex.forEach(t=>gl.deleteTexture(t));fbo.forEach(f=>gl.deleteFramebuffer(f));tex=[];fbo=[];for(let i=0;i<3;i++){const[a,b]=mk();tex.push(a);fbo.push(b)}};
+size();addEventListener('resize',size);
+let ptr=[-9,-9],pp=[-9,-9],cur=[-9,-9],idx=0,nx=0,ny=0,lastMove=-9e9,sh_=.5,st_=.38,px_=0,py_=0;const title=reduce?null:document.querySelector('.name');
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){nx=e.clientX/innerWidth*2-1;ny=e.clientY/innerHeight*2-1;lastMove=performance.now()}cur=[e.clientX/innerWidth,1-e.clientY/innerHeight];if(ptr[0]<-1){ptr=cur.slice();pp=cur.slice()}},{passive:true});
+document.addEventListener('pointerleave',()=>{cur=[-9,-9];ptr=[-9,-9];pp=[-9,-9]});
+const start=performance.now();
+const frame=now=>{if(window.__bgHidden){requestAnimationFrame(frame);return}
+ const t=t0+(reduce?0:(now-start)/1000*.72);
+ const act=Math.max(0,1-(now-lastMove)/1800),it=(now-start)/1000;
+ const iSh=.5+.22*Math.sin(it*.35)+.06*Math.sin(it*.81+1.7),iSt=.38+.22*Math.sin(it*.27+.6);
+ const tSh=iSh+((.5+.5*nx*.7)-iSh)*act,tSt=iSt+((.38+.3*ny)-iSt)*act;sh_+=(tSh-sh_)*.06;st_+=(tSt-st_)*.06;
+ px_+=(nx*act-px_)*.06;py_+=(ny*act-py_)*.06;
+ pp=ptr;ptr=cur;let vel=(ptr[0]<-1||pp[0]<-1)?0:Math.hypot((ptr[0]-pp[0])*innerWidth/innerHeight,ptr[1]-pp[1]);if(vel>.25){vel=0;pp=ptr}
+ const P=tex[idx%3],C=tex[(idx+1)%3],N=(idx+2)%3;
+ gl.useProgram(sim.p);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo[N]);gl.viewport(0,0,SW,SH);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,P);gl.uniform1i(sim.u.P,0);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,C);gl.uniform1i(sim.u.C,1);
+ gl.uniform2f(sim.u.tx,1/SW,1/SH);gl.uniform2f(sim.u.ptr,ptr[0],ptr[1]);gl.uniform2f(sim.u.pp,pp[0],pp[1]);gl.uniform1f(sim.u.vel,vel);gl.uniform1f(sim.u.asp,innerWidth/innerHeight);gl.uniform1f(sim.u.rad,.09);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.useProgram(show.p);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex[N]);gl.uniform1i(show.u.F,0);gl.uniform2f(show.u.tx,1/SW,1/SH);gl.uniform1f(show.u.t,t);gl.uniform2f(show.u.res,innerWidth,innerHeight);gl.uniform1f(show.u.P,Math.max(76,Math.min(160,innerWidth/10.5)));gl.uniform1f(show.u.shift,sh_);gl.uniform1f(show.u.stretch,st_);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ idx++;requestAnimationFrame(frame)};
+const frame0=frame;
+requestAnimationFrame(frame);
+}else{
+/* ---------- fallback: 2D canvas stripes ---------- */
+const cx=cv.getContext('2d');let W=0,H=0,img,D;
+const size=()=>{const k=Math.min(1,innerWidth/1400);W=Math.round(420*Math.max(.6,k));H=Math.round(W*innerHeight/innerWidth);cv.width=W;cv.height=H;img=cx.createImageData(W,H);D=img.data};size();addEventListener('resize',size);
+const WP=[[3,1,2],[22,2,4],[70,4,7],[140,9,10],[196,22,14],[228,52,18],[244,110,34],[250,175,80],[255,225,170]];
+const CP=[[3,2,6],[30,8,40],[60,30,90],[70,120,140],[130,200,200],[200,240,235]];
+let t=t0;
+const pal=(P,v)=>{v=v<0?0:v>.999?.999:v;v*=P.length-1;const i=Math.floor(v),f=v-i,a=P[i],b=P[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+const sm=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+const draw=()=>{let k=0;for(let y=0;y<H;y++){const yy=y/H,low=sm(.45,1,yy),hf=1-.75*low;for(let x=0;x<W;x++){const xx=x/W;
+  const u=xx+.012*Math.sin(t*.5+xx*3);
+  const s=Math.sin(u*29+t*.3)*.4+Math.sin(u*53-t*.22+1.3)*.32+Math.sin(u*89+t*.17+2.1)*.24*hf+Math.sin(u*141-t*.25+.7)*.16*hf;
+  const g=Math.sin(u*9+t*.12+yy*.8)*.5+.5;
+  const v=sm(-.12,.98,.5+.5*s),lum=v*(.6+.32*g);
+  let c=pal(WP,lum);const tw=sm(.5,.85,xx+.15*Math.sin(u*6-t*.15))*sm(.45,.8,v);
+  if(tw>0){const q=pal(CP,lum*1.05);c=[c[0]+(q[0]-c[0])*tw,c[1]+(q[1]-c[1])*tw,c[2]+(q[2]-c[2])*tw]}
+  const sh=1-.82*low*(1-.35*v);D[k++]=c[0]*sh;D[k++]=c[1]*sh;D[k++]=c[2]*sh;D[k++]=255}}cx.putImageData(img,0,0)};
+const loop=()=>{t+=.012;draw();requestAnimationFrame(loop)};
+draw();if(!reduce)requestAnimationFrame(loop);
+}
+
+}
+</script>
+</body>
+</html>
